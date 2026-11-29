@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './v3.css';
 
 export const metadata: Metadata = {
   title: '食鲜 · 美食生活数字化体验设计',
