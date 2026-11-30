@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -22,22 +22,10 @@ const frames = [
   ['网络异常', 'screen-4-0.png', '网络异常时提供重新尝试入口。'],
 ];
 export function Experience() {
-  const [frame,setFrame]=useState(0), [preview,setPreview]=useState<number|null>(null);
-  const story = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    if (!story.current || reduce) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const mm=gsap.matchMedia();
-    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)',()=>{
-      const parts=gsap.utils.toArray<HTMLElement>('.story-step',story.current!);
-      parts.forEach((part,i)=>ScrollTrigger.create({trigger:part,start:'top center',end:'bottom center',onEnter:()=>setFrame(i),onEnterBack:()=>setFrame(i)}));
-    });
-    return ()=>mm.revert();
-  },[reduce]);
+  const [preview,setPreview]=useState<number|null>(null);
   useEffect(()=>{ if(preview===null)return; const close=(e:KeyboardEvent)=>{if(e.key==='Escape')setPreview(null); if(preview<100 && e.key==='ArrowRight')setPreview((preview+1)%frames.length); if(preview<100 && e.key==='ArrowLeft')setPreview((preview+frames.length-1)%frames.length)};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close); },[preview]);
   return <div className="experience">
-    <section className="v5-story" ref={story} id="experience-app"><div className="story-intro"><span>食鲜 App · 概念设计</span><h2>真实界面的<br/>滚动叙事</h2><p>界面直接取自提供的设计稿。滚动阅读，或点击右侧步骤切换。</p></div><div className="story-layout"><div className="story-sticky"><div className="story-phone"><motion.img key={frame} initial={reduce?false:{opacity:0}} animate={{opacity:1}} transition={{duration:.25}} src={`${base}/design/${frames[frame][1]}`} alt={`${frames[frame][0]}设计稿`}/></div><button onClick={()=>setPreview(frame)}>放大查看</button></div><div className="story-steps">{frames.slice(0,8).map(([name,,description],i)=><button className="story-step" key={name} aria-pressed={frame===i} onClick={()=>setFrame(i)}><span>{String(i+1).padStart(2,'0')}</span><h3>{name}</h3><p>{description}</p></button>)}</div></div><div className="v5-section"><h3>界面画廊与特殊状态</h3><div className="v5-gallery">{frames.map(([name,src],i)=><button key={src} onClick={()=>setPreview(i)}><img loading="lazy" src={`${base}/design/${src}`} alt={`${name}，点击放大`}/><span>{name}</span></button>)}</div></div></section>
+    <section className="v10-app" id="experience-app"><div className="v10-app-intro"><span>食鲜 App / Figma 概念设计</span><h2>每一屏，<br/>都为餐桌服务。</h2><p>从发现食材到准备烹饪，原始界面以四组任务展示。点击任意界面可查看原稿。</p></div>{[[0,1,2],[3,4],[5],[6,7,8,9,10,11]].map((group,gi)=><div className={`v10-app-group group-${gi}`} key={gi}><div className="v10-group-copy"><span>{['01 / 开始发现','02 / 选择食材','03 / 一起下厨','04 / 状态与反馈'][gi]}</span><h3>{['从一餐开始','看见新鲜的选择','把做法留在手边','细节中的安心感'][gi]}</h3><p>{['品牌欢迎、引导与首页推荐。','食材分类与商品详情，展示概念中的选择路径。','菜谱详情将食材与制作步骤放在一起。','购物车、个人中心及加载、空状态、异常状态。'][gi]}</p></div><div className="v10-phones">{group.map(i=><button key={frames[i][1]} onClick={()=>setPreview(i)} aria-label={`放大查看${frames[i][0]}设计稿`}><img loading="lazy" src={`${base}/design/${frames[i][1]}`} alt={`食鲜 App ${frames[i][0]}原始设计稿`}/><span>{frames[i][0]}</span></button>)}</div></div>)}</section>
     {preview!==null && <div className="v5-modal" onClick={()=>setPreview(null)}><div role="dialog" aria-modal="true" aria-label="设计稿放大预览" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setPreview(null)}>关闭预览</button>{preview<100 && <div className="modal-controls"><button onClick={()=>setPreview((preview+frames.length-1)%frames.length)}>上一张</button><span>{preview+1} / {frames.length}</span><button onClick={()=>setPreview((preview+1)%frames.length)}>下一张</button></div>}<img src={`${base}/design/${preview===100?'foundations.webp':preview===101?'components.webp':frames[preview][1]}`} alt={preview>=100?'设计规范原稿':`${frames[preview][0]}原始设计稿`}/></div></div>}
   </div>;
 }

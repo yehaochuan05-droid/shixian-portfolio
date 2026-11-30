@@ -7,7 +7,7 @@ import CaseStudy from './case';
 const originalSite = 'https://97225667-cloud.github.io/yhc/#menu-start';
 
 const sections = [
-  ['概述', 'case-overview'], ['体验', 'ux-flow'], ['系统', 'case-tokens'], ['界面', 'experience-app'], ['赣味', 'case-web'], ['复盘', 'case-reflection'], ['总结', 'summary']
+  ['概述', 'case-overview'], ['体验', 'ux-flow'], ['系统', 'case-tokens'], ['界面', 'experience-app'], ['赣味', 'case-web'], ['复盘', 'ux-decisions'], ['总结', 'summary']
 ];
 
 function Phone({ className = '', variant = 'home' }: { className?: string; variant?: string }) {
@@ -34,16 +34,16 @@ export default function Home() {
       <section className="hero" id="overview">
         <div className="hero-copy" data-enter>
           <p className="eyebrow">美食生活数字化体验 / 作品集</p>
-          <h1><span className="hero-brand" aria-label="食鲜"><span aria-hidden="true">食</span><span aria-hidden="true">鲜</span></span><span className="hero-subtitle">美食生活<br/>数字化体验设计</span></h1>
-          <p className="hero-note">今天吃什么？一骰赣味，食遇江西。让每一次随机，都成为一次地方美食的探索。</p>
+          <h1><span className="hero-brand" aria-label="食鲜"><span aria-hidden="true">食</span><span aria-hidden="true">鲜</span></span><span className="hero-subtitle">一骰赣味，<br/>食遇江西。</span></h1>
+          <p className="hero-note">食鲜 · 美食生活数字化体验设计<br/>让每一次随机，都成为一次地方美食的探索。</p>
           <div className="hero-actions"><a href="#dice-lab">试试随机选菜</a><a href="#case-overview" className="text-action">查看设计过程 ↗</a></div>
         </div>
-        <div className="hero-visual" aria-label="食鲜移动端原始设计展示"><Phone className="poster-back" variant="detail"/><Phone className="hero-phone"/><div className="poster-copy">发现食材<br/>探索菜谱<br/>记录日常</div></div>
+        <div className="hero-visual" aria-label="食鲜移动端原始设计展示"><img className="hero-food" src={`${process.env.NODE_ENV === 'production' ? '/shixian-portfolio' : ''}/design/dish-1.jpg`} alt="宁都三杯鸡，原站菜品图片"/><Phone className="poster-back" variant="detail"/><Phone className="hero-phone"/><div className="hero-dice" aria-hidden="true"><i/><i/><i/><i/><i/></div><div className="poster-copy">发现食材<br/>探索菜谱<br/>记录日常</div></div>
         <div className="hero-foot"><span>项目类型 / 个人 UI/UX 作品集</span><span>视觉方向 / 深森林绿 · 奶油白 · 暖橙</span></div>
       </section>
 
       <CaseStudy app={<Experience />} />
-      <section className="summary" id="summary"><p className="eyebrow">项目总结</p><h2>从菜谱浏览到<br/>烹饪与采买</h2><p>本项目整理了原产品的内容与功能，并以移动端概念设计探索更清晰的食材、菜谱和清单体验。后续设计需要结合真实使用反馈继续验证。</p><a href={originalSite} target="_blank" rel="noreferrer">查看原产品体验 ↗</a></section>
+      <section className="summary" id="summary"><p className="eyebrow">项目总结</p><h2>让赣菜被发现，<br/>让选择更轻松。</h2><p>以江西风味组织内容，以随机推荐打开探索入口。下一步通过真实任务验证入口发现、地域理解与菜谱完成体验。</p><a href={originalSite} target="_blank" rel="noreferrer">查看原产品体验 ↗</a></section>
     </main>
     <footer><span>食鲜 · 美食生活数字化体验设计</span><span>© 2026　UI/UX Portfolio</span></footer>
   </>;
