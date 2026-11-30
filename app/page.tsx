@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react';
 import { Experience, ReadingProgress } from './v5';
 import CaseStudy from './case';
+import VisualMotion from './v11-motion';
 
 const originalSite = 'https://97225667-cloud.github.io/yhc/#menu-start';
 
 const sections = [
-  ['概述', 'case-overview'], ['体验', 'ux-flow'], ['系统', 'case-tokens'], ['界面', 'experience-app'], ['赣味', 'case-web'], ['复盘', 'ux-decisions'], ['总结', 'summary']
+  ['品牌总览', 'case-overview'], ['赣味探索', 'dice-lab'], ['UX体验', 'ux-flow'], ['设计语言', 'case-tokens'], ['产品界面', 'experience-app'], ['设计总结', 'summary']
 ];
 
 function Phone({ className = '', variant = 'home' }: { className?: string; variant?: string }) {
@@ -24,9 +25,10 @@ export default function Home() {
   }, []);
   return <>
     <ReadingProgress />
+    <VisualMotion />
     <header className="topbar">
       <a className="brand" href="#top"><span>食鲜</span><i>SHIXIAN / 2026</i></a>
-      <nav className={menu ? 'nav open' : 'nav'}>{sections.slice(0, 7).map(([name, id]) => <a key={id} className={active === id ? 'active' : ''} href={`#${id}`} onClick={() => setMenu(false)}>{name}</a>)}</nav>
+      <nav className={menu ? 'nav open' : 'nav'}>{sections.map(([name, id]) => <a key={id} className={active === id ? 'active' : ''} href={`#${id}`} onClick={() => setMenu(false)}>{name}</a>)}</nav>
       <a className="site-link" href={originalSite} target="_blank" rel="noreferrer">访问原产品网站 <span>↗</span></a>
       <button className="menu-button" aria-label="打开章节菜单" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰</button>
     </header>
@@ -45,6 +47,7 @@ export default function Home() {
       <CaseStudy app={<Experience />} />
       <section className="summary" id="summary"><p className="eyebrow">项目总结</p><h2>让赣菜被发现，<br/>让选择更轻松。</h2><p>以江西风味组织内容，以随机推荐打开探索入口。下一步通过真实任务验证入口发现、地域理解与菜谱完成体验。</p><a href={originalSite} target="_blank" rel="noreferrer">查看原产品体验 ↗</a></section>
     </main>
+    <a className="back-to-top" href="#top" aria-label="返回顶部">↑</a>
     <footer><span>食鲜 · 美食生活数字化体验设计</span><span>© 2026　UI/UX Portfolio</span></footer>
   </>;
 }

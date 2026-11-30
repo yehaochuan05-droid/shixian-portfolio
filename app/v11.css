@@ -1,0 +1,31 @@
+/* V11: restrained editorial motion, preserving the original App gallery. */
+.section-anchor{display:block;position:relative;scroll-margin-top:90px}
+.v11-deep-analysis{background:#e9e5da;color:#143d32;padding:0 clamp(24px,7vw,120px) 28px}
+.v11-deep-analysis>summary{cursor:pointer;font-weight:700;font-size:clamp(18px,2vw,25px);padding:28px 0;border-block:1px solid #9aaea0;list-style:none}
+.v11-deep-analysis>summary::after{content:'＋';float:right}.v11-deep-analysis[open]>summary::after{content:'−'}
+.v11-deep-analysis .ux-comparison,.v11-deep-analysis .ux-blueprint,.v11-deep-analysis .ux-sources{padding-left:0;padding-right:0}
+.back-to-top{position:fixed;right:22px;bottom:22px;z-index:30;width:44px;height:44px;display:grid;place-items:center;background:#f5f0e5;color:#143d32;border:1px solid #779587;border-radius:50%;text-decoration:none;box-shadow:0 6px 18px #09251d33;transition:transform .2s}
+.back-to-top:hover{transform:translateY(-4px)}
+.hero-actions a,.v8-roll,.case-web-tabs button,.v8-region-tabs button{transition:transform .2s ease,background-color .2s ease,color .2s ease}
+.hero-actions a:active,.v8-roll:active,.case-web-tabs button:active,.v8-region-tabs button:active{transform:scale(.96)}
+.topbar .nav a::after{transition:transform .3s ease}
+.v8-region-item img,.v8-photo img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.v8-region-item:hover img{transform:scale(1.05)}}
+.v8-region-list{animation:v11-region .5s ease both}.v8-result{animation:v11-reveal .55s cubic-bezier(.2,.7,.2,1) both}
+.v8-dice .v8-die{animation:v11-roll .7s cubic-bezier(.18,.7,.25,1) both;transform-style:preserve-3d}
+.v8-emotion polyline{stroke-dasharray:900;stroke-dashoffset:0;animation:v11-line 1.2s ease-out both}
+@keyframes v11-region{from{opacity:.7;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes v11-reveal{from{opacity:.6;clip-path:inset(0 12% 0 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes v11-roll{0%{transform:perspective(600px) rotateX(-50deg) rotateY(-120deg) rotate(-50deg) scale(.8)}75%{transform:perspective(600px) rotateX(8deg) rotateY(8deg) rotate(20deg) scale(1.04)}100%{transform:perspective(600px) rotateX(0) rotateY(0) rotate(15deg) scale(1)}}
+@keyframes v11-line{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@media(max-width:768px){.v11-deep-analysis{padding-inline:6vw}.back-to-top{bottom:14px;right:14px}.v8-dice .v8-die{animation-duration:.45s}}
+@media(prefers-reduced-motion:reduce){.v8-region-list,.v8-result,.v8-dice .v8-die,.v8-emotion polyline{animation:none!important}.back-to-top,.v8-region-item img,.v8-photo img{transition:none!important}}
+/* Draw ordinary flow paths on entry; successful paths retain React Flow's moving highlight. */
+@media(prefers-reduced-motion:no-preference){
+ .flow-shell.flow-visible .react-flow__edge:not(.animated) .react-flow__edge-path:not([stroke-dasharray]){stroke-dasharray:1400;animation:v11-path-reveal 1s ease-out both}
+ .flow-shell.flow-visible .react-flow__node{animation:v11-node-arrive .55s ease-out both}
+ .flow-shell.flow-visible .react-flow__node:nth-child(2){animation-delay:.04s}.flow-shell.flow-visible .react-flow__node:nth-child(3){animation-delay:.08s}.flow-shell.flow-visible .react-flow__node:nth-child(4){animation-delay:.12s}.flow-shell.flow-visible .react-flow__node:nth-child(5){animation-delay:.16s}
+ .v5-modal img{cursor:grab;touch-action:pan-y}.v5-modal img:active{cursor:grabbing}
+}
+@keyframes v11-path-reveal{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+@keyframes v11-node-arrive{from{opacity:.55}to{opacity:1}}
