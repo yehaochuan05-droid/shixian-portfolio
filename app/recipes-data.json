@@ -1,0 +1,119 @@
+[
+  {
+    "name": "宁都三杯鸡",
+    "cat": "Ganzhou",
+    "time": "45min",
+    "image": "dish-1.jpg"
+  },
+  {
+    "name": "南昌拌粉",
+    "cat": "Nanchang",
+    "time": "15min"
+  },
+  {
+    "name": "莲花血鸭",
+    "cat": "Special",
+    "time": "40min",
+    "image": "dish-3.jpg"
+  },
+  {
+    "name": "余干辣椒炒肉",
+    "cat": "Special",
+    "time": "20min",
+    "image": "dish-4.jpg"
+  },
+  {
+    "name": "藜蒿炒腊肉",
+    "cat": "Special",
+    "time": "15min",
+    "image": "dish-5.jpg"
+  },
+  {
+    "name": "南昌瓦罐汤",
+    "cat": "Nanchang",
+    "time": "120min",
+    "image": "dish-6.jpg"
+  },
+  {
+    "name": "井冈烟笋",
+    "cat": "Special",
+    "time": "30min",
+    "image": "dish-7.jpg"
+  },
+  {
+    "name": "九江鱼块",
+    "cat": "Jiujiang",
+    "time": "30min"
+  },
+  {
+    "name": "赣州小炒鱼",
+    "cat": "Ganzhou",
+    "time": "25min",
+    "image": "dish-9.jpg"
+  },
+  {
+    "name": "兴国米粉鱼",
+    "cat": "Ganzhou",
+    "time": "50min",
+    "image": "dish-10.jpg"
+  },
+  {
+    "name": "临川牛杂",
+    "cat": "Special",
+    "time": "40min",
+    "image": "dish-11.jpg"
+  },
+  {
+    "name": "景德镇碱水粑",
+    "cat": "Special",
+    "time": "15min",
+    "image": "dish-12.jpg"
+  },
+  {
+    "name": "瑞金牛肉汤",
+    "cat": "Ganzhou",
+    "time": "20min",
+    "image": "dish-13.jpg"
+  },
+  {
+    "name": "鄱阳湖狮子头",
+    "cat": "Jiujiang",
+    "time": "60min",
+    "image": "dish-14.jpg"
+  },
+  {
+    "name": "啤酒鸭",
+    "cat": "Special",
+    "time": "45min",
+    "image": "dish-15.jpg"
+  },
+  {
+    "name": "庐山石鸡",
+    "cat": "Jiujiang",
+    "time": "25min",
+    "image": "dish-16.jpg"
+  },
+  {
+    "name": "弋阳年糕",
+    "cat": "Special",
+    "time": "15min",
+    "image": "dish-17.jpg"
+  },
+  {
+    "name": "万安鱼头",
+    "cat": "Special",
+    "time": "30min"
+  },
+  {
+    "name": "文山鸡丁",
+    "cat": "Special",
+    "time": "15min",
+    "image": "dish-19.jpg"
+  },
+  {
+    "name": "泰和乌鸡汤",
+    "cat": "Special",
+    "time": "120min",
+    "image": "dish-20.jpg"
+  }
+]

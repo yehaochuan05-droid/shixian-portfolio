@@ -7,7 +7,7 @@ import CaseStudy from './case';
 const originalSite = 'https://97225667-cloud.github.io/yhc/#menu-start';
 
 const sections = [
-  ['概述', 'case-overview'], ['体验', 'case-journey'], ['系统', 'case-tokens'], ['界面', 'experience-app'], ['赣味', 'case-web'], ['复盘', 'case-reflection'], ['总结', 'summary']
+  ['概述', 'case-overview'], ['体验', 'ux-flow'], ['系统', 'case-tokens'], ['界面', 'experience-app'], ['赣味', 'case-web'], ['复盘', 'case-reflection'], ['总结', 'summary']
 ];
 
 function Phone({ className = '', variant = 'home' }: { className?: string; variant?: string }) {
@@ -35,8 +35,8 @@ export default function Home() {
         <div className="hero-copy" data-enter>
           <p className="eyebrow">美食生活数字化体验 / 作品集</p>
           <h1><span className="hero-brand" aria-label="食鲜"><span aria-hidden="true">食</span><span aria-hidden="true">鲜</span></span><span className="hero-subtitle">美食生活<br/>数字化体验设计</span></h1>
-          <p className="hero-note">面向赣味美食爱好者的食谱发现、烹饪指引与采买清单体验。以真实产品功能为基础，重构一套温暖、清晰、可延展的数字界面语言。</p>
-          <div className="hero-actions"><a href="#case-overview">查看设计过程</a><a href={originalSite} target="_blank" rel="noreferrer" className="text-action">打开原网站 ↗</a></div>
+          <p className="hero-note">今天吃什么？一骰赣味，食遇江西。让每一次随机，都成为一次地方美食的探索。</p>
+          <div className="hero-actions"><a href="#dice-lab">试试随机选菜</a><a href="#case-overview" className="text-action">查看设计过程 ↗</a></div>
         </div>
         <div className="hero-visual" aria-label="食鲜移动端原始设计展示"><Phone className="poster-back" variant="detail"/><Phone className="hero-phone"/><div className="poster-copy">发现食材<br/>探索菜谱<br/>记录日常</div></div>
         <div className="hero-foot"><span>项目类型 / 个人 UI/UX 作品集</span><span>视觉方向 / 深森林绿 · 奶油白 · 暖橙</span></div>
